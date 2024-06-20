@@ -18,31 +18,51 @@ public class LessonDAOImpl implements LessonDAO {
         session.save(lesson);
         tx.commit();
         session.close();
+
     }
 
     @Override
     public void updateLesson(Lesson lesson) {
         Session session = FactoryConfiguration.getInstance().getSession();
         Transaction tx = session.beginTransaction();
-        session.merge(lesson);
+        session.merge(lesson);  // merge ensures detached entities are updated
         tx.commit();
         session.close();
     }
+
+//    @Override
+//    public void deleteLesson(Lesson lesson) {
+//        Session session = FactoryConfiguration.getInstance().getSession();
+//        Transaction tx = session.beginTransaction();
+//        session.delete(lesson);
+//        tx.commit();
+//        session.close();
+//    }
+
 
     @Override
     public void deleteLesson(Lesson lesson) {
         Session session = FactoryConfiguration.getInstance().getSession();
         Transaction tx = session.beginTransaction();
-        session.delete(lesson);
+
+        // Re-fetch a managed Lesson entity from DB using its ID
+        Lesson persistentLesson = session.get(Lesson.class, lesson.getLessonId());
+
+        if (persistentLesson != null) {
+            session.delete(persistentLesson); // delete the managed entity
+        }
+
         tx.commit();
         session.close();
     }
+
+
 
     @Override
     public List<Lesson> getAllLesson() {
         Session session = FactoryConfiguration.getInstance().getSession();
         Transaction tx = session.beginTransaction();
-        List<Lesson> lessons = session.createQuery("from Lesson", Lesson.class).list();
+        List<Lesson> lessons = session.createQuery("FROM Lesson", Lesson.class).list();
         tx.commit();
         session.close();
         return lessons;

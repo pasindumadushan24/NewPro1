@@ -4,33 +4,56 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane fx:id="fullLoginForm" prefHeight="685.0" prefWidth="445.0" style="-fx-background-color: BBDCE5;" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.controller.LoginFormController">
+<AnchorPane fx:id="fullLoginForm" prefHeight="633.0" prefWidth="1290.0" style="-fx-background-color: linear-gradient(to right, #bdc3c7, #2c3e50);" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.controller.LoginFormController">
+
    <children>
-      <ImageView fitHeight="479.0" fitWidth="370.0" layoutX="35.0" layoutY="28.0" pickOnBounds="true" preserveRatio="true">
+      <!-- Top Image -->
+      <ImageView fitHeight="569.0" fitWidth="666.0" layoutX="368.0" layoutY="32.0" pickOnBounds="true" preserveRatio="true" style="-fx-background-image: #dfe6e9;">
          <image>
-            <Image url="@asset/icon/f224ced14c3cce4c1708dbdb52fcc702.jpg" />
+            <Image url="@asset/e618de58-7e14-4e3d-9378-6e3fa8c1495c.jpg" />
          </image>
       </ImageView>
-      <AnchorPane fx:id="loginForm" layoutX="45.0" layoutY="418.0" prefHeight="308.0" prefWidth="344.0" style="-fx-background-image: asset\icon\f224ced14c3cce4c1708dbdb52fcc702.jpg;">
+
+      <!-- Login Form Card -->
+      <AnchorPane fx:id="loginForm" layoutX="462.0" layoutY="121.0" prefHeight="366.0" prefWidth="382.0" style="-fx-background-color: rgba(255,255,255,0.9);                          -fx-background-radius: 20;">
+         <effect>
+            <DropShadow color="rgba(0,0,0,0.25)" radius="15" />
+         </effect>
          <children>
-            <TextField fx:id="inputUserName" layoutX="60.0" layoutY="93.0" onAction="#inputUserNameOnAction" prefHeight="32.0" prefWidth="239.0" promptText="User Name" style="-fx-background-radius: 10;" />
-            <Label layoutX="121.0" layoutY="14.0" text="Login">
+      
+            <!-- Title -->
+            <Label layoutX="145.0" layoutY="24.0" text="Login" textFill="#2c3e50">
                <font>
-                  <Font name="DejaVu Serif Condensed Bold" size="35.0" />
+                  <Font name="Segoe UI Bold" size="35.0" />
                </font>
             </Label>
-            <PasswordField fx:id="inputPassword" layoutX="59.0" layoutY="149.0" onAction="#inputPasswordOnAction" prefHeight="32.0" prefWidth="239.0" promptText="Password" style="-fx-background-radius: 10;" />
-            <Button layoutX="116.0" layoutY="208.0" mnemonicParsing="false" onAction="#loginOnAction" prefHeight="32.0" prefWidth="127.0" style="-fx-background-color: #3B2F2F;" text="LOGIN" textFill="WHITE" />
-            <Text layoutX="60.0" layoutY="269.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Don't have an account?" />
-            <Text fill="#0015ff" layoutX="221.0" layoutY="269.0" onMouseClicked="#goToSignUpOnAction" strokeType="OUTSIDE" strokeWidth="0.0" text="Sign Up" underline="true">
+
+            <!-- Username Field -->
+            <TextField fx:id="inputUserName" layoutX="71.0" layoutY="106.0" onAction="#inputUserNameOnAction" prefHeight="40.0" prefWidth="239.0" promptText="Username" style="-fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #2c3e50; -fx-border-width: 1.2; -fx-padding: 0 10 0 10; -fx-background-color: #f9fbff;" />
+
+            <!-- Password Field -->
+            <PasswordField fx:id="inputPassword" layoutX="71.0" layoutY="171.0" onAction="#inputPasswordOnAction" prefHeight="40.0" prefWidth="239.0" promptText="Password" style="-fx-background-radius: 20; -fx-border-radius: 20; -fx-border-color: #2c3e50; -fx-border-width: 1.2; -fx-padding: 0 10 0 10; -fx-background-color: #f9fbff;" />
+
+            <!-- Login Button -->
+            <Button layoutX="127.0" layoutY="247.0" mnemonicParsing="false" onAction="#loginOnAction" prefHeight="40.0" prefWidth="127.0" style="-fx-background-color: linear-gradient(to right, #2c3e50, #0072ff); -fx-background-radius: 20; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;" text="LOGIN">
+               <effect>
+                  <DropShadow color="rgba(0,0,0,0.3)" radius="5" />
+               </effect>
+            </Button>
+
+            <!-- Sign Up Text -->
+            <Text fill="#444" layoutX="71.0" layoutY="328.0" text="Don't have an account?" />
+
+            <Text fill="#2c3e50" layoutX="254.0" layoutY="329.0" onMouseClicked="#goToSignUpOnAction" text="Sign Up" underline="true">
                <font>
-                  <Font name="System Bold" size="13.0" />
+                  <Font name="Segoe UI Bold" size="13.0" />
                </font>
             </Text>
          </children>

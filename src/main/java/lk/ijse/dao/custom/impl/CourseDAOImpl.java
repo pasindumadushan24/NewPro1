@@ -94,11 +94,34 @@ public class CourseDAOImpl implements CourseDAO {
         return count;
     }
 
+//    @Override
+//    public String generateProgramId() {
+//        Session session = FactoryConfiguration.getInstance().getSession();
+//        Transaction transaction = session.beginTransaction();
+//
+//        String lastId = (String) session.createQuery("SELECT c.programId FROM course c ORDER BY c.programId DESC")
+//                .setMaxResults(1)
+//                .uniqueResult();
+//
+//        transaction.commit();
+//        session.close();
+//
+//        if (lastId != null) {
+//            int newId = Integer.parseInt(lastId.replace("P", "")) + 1;
+//            return String.format("P%03d", newId);
+//        } else {
+//            return "P001";
+//        }
+//    }
+
+
+
     @Override
     public String generateProgramId() {
         Session session = FactoryConfiguration.getInstance().getSession();
         Transaction transaction = session.beginTransaction();
 
+        // last programId එක ගන්නවා
         String lastId = (String) session.createQuery("SELECT c.programId FROM course c ORDER BY c.programId DESC")
                 .setMaxResults(1)
                 .uniqueResult();
@@ -106,13 +129,22 @@ public class CourseDAOImpl implements CourseDAO {
         transaction.commit();
         session.close();
 
+        String prefix = "C"; // default prefix
+        int newIdNum = 1;
+
         if (lastId != null) {
-            int newId = Integer.parseInt(lastId.replace("P", "")) + 1;
-            return String.format("P%03d", newId);
-        } else {
-            return "P001";
+            // prefix detect කරන්න (letters only)
+            prefix = lastId.replaceAll("\\d", ""); // letters only
+            String numPart = lastId.replaceAll("\\D", ""); // numbers only
+            if(!numPart.isEmpty()){
+                newIdNum = Integer.parseInt(numPart) + 1;
+            }
         }
+
+        // formatted id return කරන්න
+        return String.format("%s%03d", prefix, newIdNum);
     }
+
 
     @Override
     public course findById(String id) {

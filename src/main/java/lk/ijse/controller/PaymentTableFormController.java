@@ -1,23 +1,34 @@
 package lk.ijse.controller;
 
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.TextFieldTableCell;
-import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.property.SimpleObjectProperty;
+import javafx.scene.input.KeyEvent;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import lk.ijse.bo.BOFactory;
 import lk.ijse.bo.custom.PaymentBO;
 import lk.ijse.dto.PaymentDTO;
-import lk.ijse.tm.PaymentTM;
+import lk.ijse.tdm.PaymentTM;
 
+import java.io.IOException;
 import java.util.List;
 
 public class PaymentTableFormController {
 
-    public TextField txtStuID;
-    public TextField txCouID;
+    @FXML
+    private TextField txtSearch;
 
     @FXML
     private TableView<PaymentTM> tblPayments;
@@ -45,33 +56,29 @@ public class PaymentTableFormController {
 
     @FXML
     public void initialize() {
-        // Setup columns
+        // Setup Table columns
         colPaymentId.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getPaymentId()));
-        colStudent.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getStudentId())); // now using ID
-        colProgram.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getProgramId())); // now using ID
+        colStudent.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getStudentId()));
+        colProgram.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getProgramId()));
         colAmount.setCellValueFactory(cell -> new SimpleObjectProperty<>(cell.getValue().getAmount()));
         colDate.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getDate()));
         colStatus.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getStatus()));
 
-        // Editable Status column
+        // Make Status column editable
         colStatus.setCellFactory(TextFieldTableCell.forTableColumn());
         colStatus.setOnEditCommit(event -> {
             PaymentTM payment = event.getRowValue();
             payment.setStatus(event.getNewValue());
             try {
-                assert paymentBO != null;
                 paymentBO.updateStatus(payment.getPaymentId(), event.getNewValue());
             } catch (Exception e) {
                 e.printStackTrace();
+                new Alert(Alert.AlertType.ERROR, "Failed to update status!").show();
             }
         });
 
-        // Load DB data initially
+        // Load initial data from DB
         loadPayments();
-
-        // 🔍 Real-time search listeners
-        txtStuID.textProperty().addListener((obs, oldText, newText) -> searchPayments());
-        txCouID.textProperty().addListener((obs, oldText, newText) -> searchPayments());
     }
 
     private void loadPayments() {
@@ -81,8 +88,8 @@ public class PaymentTableFormController {
             for (PaymentDTO dto : dtos) {
                 paymentList.add(new PaymentTM(
                         dto.getPaymentId(),
-                        dto.getStudentId(),   // ✅ Student ID
-                        dto.getProgramId(),   // ✅ Program ID
+                        dto.getStudentId(),
+                        dto.getProgramId(),
                         dto.getAmount(),
                         dto.getPaymentDate(),
                         dto.getStatus()
@@ -95,34 +102,50 @@ public class PaymentTableFormController {
         }
     }
 
-    // 🔍 Real-time search logic (by StudentID & ProgramID)
-    private void searchPayments() {
-        String stuId = txtStuID.getText().trim();
-        String couId = txCouID.getText().trim();
-
-        if (stuId.isEmpty() && couId.isEmpty()) {
-            // Both fields empty → show all
-            tblPayments.setItems(paymentList);
-            return;
-        }
+    @FXML
+    public void txtSearchKeyReleased(KeyEvent keyEvent) {
+        String searchText = txtSearch.getText().toLowerCase();
 
         ObservableList<PaymentTM> filteredList = FXCollections.observableArrayList();
 
         for (PaymentTM payment : paymentList) {
-            boolean match = true;
+            if (payment.getPaymentId().toLowerCase().contains(searchText) ||
+                    payment.getStudentId().toLowerCase().contains(searchText) ||
+                    payment.getProgramId().toLowerCase().contains(searchText)) {
 
-            if (!stuId.isEmpty() && !payment.getStudentId().toLowerCase().contains(stuId.toLowerCase())) {
-                match = false;
-            }
-            if (!couId.isEmpty() && !payment.getProgramId().toLowerCase().contains(couId.toLowerCase())) {
-                match = false;
-            }
-
-            if (match) {
-                filteredList.add(payment);
+                filteredList.add(new PaymentTM(
+                        payment.getPaymentId(),
+                        payment.getStudentId(),
+                        payment.getProgramId(),
+                        payment.getAmount(),
+                        payment.getDate(),
+                        payment.getStatus()
+                ));
             }
         }
 
         tblPayments.setItems(filteredList);
+    }
+
+    // 🆕 Payment Button Click Event → Opens PaymentForm.fxml
+    @FXML
+    public void btnPaymentOnAction(ActionEvent actionEvent) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/paymentForm.fxml"));;
+            Parent root = loader.load();
+
+            Stage stage = new Stage();
+            stage.setTitle("Payment Form");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL); // disable background
+            stage.showAndWait(); // waits until window closes
+
+            // Reload table after closing payment form (if new payment was added)
+            loadPayments();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Failed to open Payment Form!").show();
+        }
     }
 }

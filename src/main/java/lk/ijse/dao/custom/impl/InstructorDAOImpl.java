@@ -1,7 +1,5 @@
 package lk.ijse.dao.custom.impl;
 
-import jakarta.persistence.EntityManager;
-import lk.ijse.dao.HibernateUtil;
 import lk.ijse.dao.custom.InstructorDAO;
 import lk.ijse.db.FactoryConfiguration;
 import lk.ijse.entity.Instructor;

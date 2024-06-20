@@ -7,10 +7,6 @@ import javafx.scene.control.*;
 import lk.ijse.bo.BOFactory;
 import lk.ijse.bo.custom.PaymentBO;
 import lk.ijse.dto.PaymentDTO;
-import lk.ijse.dto.StudentDTO;
-import lk.ijse.dto.courseDTO;
-
-import java.sql.Date;
 
 public class PaymentFormController {
 
@@ -28,10 +24,15 @@ public class PaymentFormController {
     @FXML
     public void initialize() {
         // Generate Payment ID
+
+        cmbStudent.setOnAction(e -> updateAmount());
+        cmbProgram.setOnAction(e -> updateAmount());
+
+
         txtPaymentId.setText(paymentBO.generatePaymentId());
 
         // Load status options
-        ObservableList<String> statusList = FXCollections.observableArrayList("COMPLETED", "PENDING", "FAILED");
+        ObservableList<String> statusList = FXCollections.observableArrayList("COMPLETED", "PENDING", "ADVANCED");
         cmbStatus.setItems(statusList);
 
         // Load Student IDs
@@ -44,6 +45,18 @@ public class PaymentFormController {
         paymentBO.getAllPrograms().forEach(program -> programList.add(program.getProgramId()));
         cmbProgram.setItems(programList);
     }
+
+
+    private void updateAmount() {
+        String studentId = cmbStudent.getValue();
+        String programId = cmbProgram.getValue();
+
+        if (studentId != null && programId != null) {
+            double totalPaid = paymentBO.getTotalPaidAmount(studentId, programId);
+            txtAmount.setText(String.valueOf(totalPaid));
+        }
+    }
+
 
     @FXML
     private void btnMakePaymentOnAction() {
@@ -64,6 +77,12 @@ public class PaymentFormController {
             new Alert(Alert.AlertType.ERROR, "Failed to Save Payment!").show();
         }
     }
+
+
+
+
+
+
 
     @FXML
     private void btnCancelOnAction() {

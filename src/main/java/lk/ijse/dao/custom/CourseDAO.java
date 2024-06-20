@@ -3,6 +3,7 @@ package lk.ijse.dao.custom;
 import lk.ijse.dao.SuperDAO;
 import lk.ijse.dto.courseDTO;
 import lk.ijse.entity.course;
+
 import java.util.List;
 
 public interface CourseDAO extends SuperDAO {

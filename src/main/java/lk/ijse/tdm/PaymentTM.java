@@ -1,4 +1,4 @@
-package lk.ijse.tm;
+package lk.ijse.tdm;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

@@ -10,7 +10,6 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
-
 import java.io.IOException;
 
 public class MainForm2Controller {
@@ -49,7 +48,17 @@ public class MainForm2Controller {
         try {
             // Default load dashboard
             changeForm.getChildren().setAll((Node) FXMLLoader.load(this.getClass().getResource("/dashboard.fxml")));
-            highlightButton(btnDashboard);
+
+            // Add zoom effect to all buttons
+            addZoomEffect(btnDashboard);
+
+
+            addZoomEffect(btnStudent);
+
+
+            addZoomEffect(btnPayment);
+            addZoomEffect(btnLessons);
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -70,9 +79,6 @@ public class MainForm2Controller {
         loadForm("/studentForm.fxml", btnStudent);
     }
 
-
-
-
     @FXML
     void btnInstructorOnAction(ActionEvent event) {
         loadForm("/instructorForm.fxml", btnInstructor);
@@ -89,6 +95,16 @@ public class MainForm2Controller {
     }
 
     @FXML
+    void btnViewOnAction(ActionEvent event) {
+        loadForm("/viewAllForm.fxml", btnView);
+    }
+
+    @FXML
+    void btnSettingOnAction(ActionEvent event) {
+        loadForm("/settingForm.fxml", btnSetting);
+    }
+
+    @FXML
     void logOutAction(MouseEvent event) {
         try {
             Scene scene = new Scene(FXMLLoader.load(this.getClass().getResource("/loginForm.fxml")));
@@ -101,38 +117,25 @@ public class MainForm2Controller {
         }
     }
 
-    /** Utility method to load forms & highlight active button */
+    /** Utility method to load forms */
     private void loadForm(String fxmlPath, JFXButton activeButton) {
         try {
             changeForm.getChildren().setAll((Node) FXMLLoader.load(getClass().getResource(fxmlPath)));
-            resetButtonStyles();
-            highlightButton(activeButton);
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-    private void highlightButton(JFXButton button){
-        button.setStyle("-fx-background-color: #468A9A; -fx-text-fill: #FFFFFF; -fx-border-color: #FFFFFF; -fx-border-width: 3; -fx-border-radius: 5; -fx-background-radius: 10;");
-    }
+    /** Add zoom effect to JFXButton */
+    private void addZoomEffect(JFXButton button) {
+        button.setOnMouseEntered(event -> {
+            button.setScaleX(1.1);
+            button.setScaleY(1.1);
+        });
 
-    private void resetButtonStyles(){
-        String style = "-fx-background-color: #26667F; -fx-text-fill: #000000; -fx-border-color: #FFFFFF; -fx-border-width: 3; -fx-border-radius: 5; -fx-background-radius: 10;";
-        btnDashboard.setStyle(style);
-        btnProgram.setStyle(style);
-        btnStudent.setStyle(style);
-
-
-        btnInstructor.setStyle(style);
-        btnPayment.setStyle(style);
-        btnLessons.setStyle(style);
-    }
-
-
-    public void btnViewOnAction(ActionEvent actionEvent) {
-    }
-
-    public void btnSettingOnAction(ActionEvent actionEvent) {
-        loadForm("/settingForm.fxml", btnSetting);
+        button.setOnMouseExited(event -> {
+            button.setScaleX(1.0);
+            button.setScaleY(1.0);
+        });
     }
 }

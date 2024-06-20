@@ -2,9 +2,9 @@ package lk.ijse.bo.custom.impl;
 
 import lk.ijse.bo.custom.PaymentBO;
 import lk.ijse.dao.DAOFactory;
+import lk.ijse.dao.custom.CourseDAO;
 import lk.ijse.dao.custom.PaymentDAO;
 import lk.ijse.dao.custom.StudentDAO;
-import lk.ijse.dao.custom.CourseDAO;
 import lk.ijse.dto.PaymentDTO;
 import lk.ijse.dto.StudentDTO;
 import lk.ijse.dto.courseDTO;
@@ -22,8 +22,26 @@ public class PaymentBOImpl implements PaymentBO {
     private final CourseDAO programDAO = (CourseDAO) DAOFactory.getDAO(DAOFactory.DAOType.PROGRAM);
 
     @Override
+    public double getTotalPaidAmount(String studentId, String programId) {
+        return paymentDAO.getTotalPaidAmount(studentId, programId);
+    }
+
+    @Override
     public boolean savePayment(PaymentDTO dto) {
-        return paymentDAO.save(toEntity(dto));
+        // 1. Existing Payment එක DB එකේ තියනවද බලන්න
+        Payment existingPayment = paymentDAO.findByStudentAndProgram(dto.getStudentId(), dto.getProgramId());
+
+        if (existingPayment != null) {
+            // 2. Amount එක එකතු කරන්න
+            existingPayment.setAmount(existingPayment.getAmount() + dto.getAmount());
+            existingPayment.setStatus(dto.getStatus());
+            existingPayment.setPaymentDate(java.sql.Date.valueOf(dto.getPaymentDate())); // FIX: convert String to SQL Date
+            return paymentDAO.update(existingPayment);  // update instead of save
+        } else {
+            // 3. New Payment එකක් create කරන්න
+            Payment payment = toEntity(dto);
+            return paymentDAO.save(payment);
+        }
     }
 
     @Override
@@ -68,7 +86,6 @@ public class PaymentBOImpl implements PaymentBO {
                 .collect(Collectors.toList());
     }
 
-
     private Payment toEntity(PaymentDTO dto) {
         Student student = new Student(dto.getStudentId());
         course program = new course(dto.getProgramId());
@@ -85,8 +102,6 @@ public class PaymentBOImpl implements PaymentBO {
         );
     }
 
-
-
     private PaymentDTO toDTO(Payment entity) {
         return new PaymentDTO(
                 entity.getPaymentId(),
@@ -96,12 +111,10 @@ public class PaymentBOImpl implements PaymentBO {
                 entity.getPaymentDate().toString(),
                 entity.getStatus()
         );
-
     }
 
     @Override
     public boolean updateStatus(String paymentId, String newStatus) throws Exception {
-        assert paymentDAO != null;
         Payment payment = paymentDAO.findById(paymentId); // find by ID
         if (payment != null) {
             payment.setStatus(newStatus);

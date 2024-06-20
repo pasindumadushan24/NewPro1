@@ -14,4 +14,10 @@ public interface PaymentDAO extends SuperDAO {
     String generatePaymentId();
 
 
+    double getTotalPaidAmount(String studentId, String programId);
+
+    Payment findByStudentAndProgram(String studentId, String programId);
+
+
+
 }

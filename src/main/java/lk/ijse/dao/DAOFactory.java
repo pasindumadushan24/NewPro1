@@ -1,7 +1,9 @@
 package lk.ijse.dao;
 
 import lk.ijse.dao.custom.impl.*;
-import lk.ijse.dao.impl.PaymentDAOImpl;
+//import lk.ijse.dao.impl.PaymentDAOImpl;
+import lk.ijse.dao.custom.impl.PaymentDAOImpl;
+
 
 public class DAOFactory {
 

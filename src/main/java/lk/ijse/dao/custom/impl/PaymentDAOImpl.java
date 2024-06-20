@@ -1,9 +1,8 @@
-package lk.ijse.dao.impl;
+package lk.ijse.dao.custom.impl;
 
 import lk.ijse.dao.custom.PaymentDAO;
 import lk.ijse.db.FactoryConfiguration;
 import lk.ijse.entity.Payment;
-
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.Query;
@@ -12,15 +11,81 @@ import java.util.List;
 
 public class PaymentDAOImpl implements PaymentDAO {
 
+//    @Override
+//    public boolean save(Payment payment) {
+//        Session session = FactoryConfiguration.getInstance().getSession();
+//        Transaction transaction = session.beginTransaction();
+//        session.save(payment);
+//        transaction.commit();
+//        session.close();
+//        return true;
+//    }
+//@Override
+//public boolean save(Payment payment) {
+//    Session session = FactoryConfiguration.getInstance().getSession();
+//    Transaction transaction = session.beginTransaction();
+//
+//    session.saveOrUpdate(payment);  // <-- මෙන්න මෙතන main fix එක
+//
+//    transaction.commit();
+//    session.close();
+//    return true;
+//}
+
     @Override
     public boolean save(Payment payment) {
         Session session = FactoryConfiguration.getInstance().getSession();
         Transaction transaction = session.beginTransaction();
-        session.save(payment);
+
+        session.saveOrUpdate(payment); // <-- Insert or Update automatically
+
         transaction.commit();
         session.close();
         return true;
     }
+
+
+
+    @Override
+    public Payment findByStudentAndProgram(String studentId, String programId) {
+        Session session = FactoryConfiguration.getInstance().getSession();
+        Payment payment = session.createQuery(
+                        "FROM Payment p WHERE p.student.studentId = :studentId AND p.program.programId = :programId",
+                        Payment.class
+                ).setParameter("studentId", studentId)
+                .setParameter("programId", programId)
+                .uniqueResult();
+        session.close();
+        return payment;
+    }
+
+
+
+
+
+
+
+    @Override
+    public double getTotalPaidAmount(String studentId, String programId) {
+        Session session = FactoryConfiguration.getInstance().getSession();
+        Transaction transaction = session.beginTransaction();
+
+        Double total = session.createQuery(
+                        "SELECT SUM(p.amount) FROM Payment p WHERE p.student.studentId = :studentId AND p.program.programId = :programId",
+                        Double.class
+                ).setParameter("studentId", studentId)
+                .setParameter("programId", programId)
+                .uniqueResult();
+
+        transaction.commit();
+        session.close();
+
+        return total != null ? total : 0.0;
+    }
+
+
+
+
 
     @Override
     public boolean update(Payment payment) {

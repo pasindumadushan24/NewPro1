@@ -3,22 +3,19 @@ package lk.ijse.controller;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
-import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 import lk.ijse.bo.BOFactory;
 import lk.ijse.bo.custom.ViewAllBO;
 import lk.ijse.dto.courseDTO;
 import lk.ijse.entity.Payment;
 import lk.ijse.entity.Student;
-import lk.ijse.tdm.StudentTm;
 import lk.ijse.tdm.ViewAllTm;
 
-import java.io.IOException;
 import java.util.List;
 
 //import static com.sun.java.swing.ui.CommonUI.createButton;

@@ -1,7 +1,6 @@
 package lk.ijse.bo;
 
 import lk.ijse.bo.custom.impl.*;
-import lk.ijse.bo.custom.impl.PaymentBOImpl;
 
 public class BOFactory {
 

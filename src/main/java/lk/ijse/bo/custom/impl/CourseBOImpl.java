@@ -4,7 +4,6 @@ import lk.ijse.bo.custom.CourseBO;
 import lk.ijse.dao.DAOFactory;
 import lk.ijse.dao.custom.CourseDAO;
 import lk.ijse.dto.courseDTO;
-import lk.ijse.dto.courseDTO;
 import lk.ijse.entity.course;
 
 import java.util.ArrayList;

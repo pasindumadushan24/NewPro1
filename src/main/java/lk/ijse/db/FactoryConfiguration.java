@@ -5,15 +5,13 @@ import lk.ijse.entity.Payment;
 import lk.ijse.entity.Student;
 import lk.ijse.entity.User;
 import lk.ijse.entity.Instructor;
+import lk.ijse.entity.Lesson;
+
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
-import lk.ijse.entity.Lesson;
-import lk.ijse.entity.Payment;
-import lk.ijse.entity.Instructor;
-
-import java.io.FileInputStream;
+import java.io.InputStream;
 import java.util.Properties;
 
 public class FactoryConfiguration {
@@ -22,23 +20,25 @@ public class FactoryConfiguration {
 
     private FactoryConfiguration() {
         try {
+            // Load hibernate.properties from resources folder
             Properties properties = new Properties();
-            FileInputStream input = new FileInputStream("src/main/resources/hibernate.properties");
+            InputStream input = getClass().getResourceAsStream("/hibernate.properties");
+            if (input == null) {
+                throw new RuntimeException("hibernate.properties file not found in resources!");
+            }
             properties.load(input);
 
+            // Hibernate Configuration
             Configuration configuration = new Configuration();
             configuration.setProperties(properties)
                     .addAnnotatedClass(User.class)
                     .addAnnotatedClass(course.class)
-
-
                     .addAnnotatedClass(Instructor.class)
                     .addAnnotatedClass(Lesson.class)
                     .addAnnotatedClass(Payment.class)
                     .addAnnotatedClass(Student.class);
 
-
-
+            // Build SessionFactory
             sessionFactory = configuration.buildSessionFactory();
             System.out.println("Hibernate SessionFactory created successfully, DB should be ready!");
         } catch (Exception e) {

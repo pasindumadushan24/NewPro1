@@ -6,15 +6,16 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
-
 
 import java.io.IOException;
 
 public class MainFormController {
 
+    public Button btnCourse;
     @FXML
     private JFXButton btnDashboard;
 
@@ -49,7 +50,17 @@ public class MainFormController {
         try {
             // Default load dashboard
             changeForm.getChildren().setAll((Node) FXMLLoader.load(this.getClass().getResource("/loginForm2.fxml")));
-            highlightButton(btnDashboard);
+
+            // Add zoom effect to all buttons (JFXButton and Button)
+            addZoomEffect(btnDashboard);
+            addZoomEffect(btnProgram);
+            addZoomEffect(btnStudent);
+//            addZoomEffect(btnView);
+            addZoomEffect(btnSetting);
+            addZoomEffect(btnInstructor);
+            addZoomEffect(btnPayment);
+            addZoomEffect(btnLessons);
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -112,28 +123,34 @@ public class MainFormController {
     private void loadForm(String fxmlPath, JFXButton activeButton) {
         try {
             changeForm.getChildren().setAll((Node) FXMLLoader.load(getClass().getResource(fxmlPath)));
-            resetButtonStyles();
-            highlightButton(activeButton);
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-    private void highlightButton(JFXButton button){
-        button.setStyle("-fx-background-color: #468A9A; -fx-text-fill: #FFFFFF; -fx-border-color: #FFFFFF; -fx-border-width: 3; -fx-border-radius: 5; -fx-background-radius: 10;");
+    /** Utility method to add zoom effect to buttons */
+    private void addZoomEffect(Button button) {
+        button.setOnMouseEntered(event -> {
+            button.setScaleX(1.1); // Increase width on hover
+            button.setScaleY(1.1); // Increase height on hover
+        });
+
+        button.setOnMouseExited(event -> {
+            button.setScaleX(1.0); // Reset width
+            button.setScaleY(1.0); // Reset height
+        });
     }
 
-    private void resetButtonStyles(){
-        String style = "-fx-background-color: #26667F; -fx-text-fill: #000000; -fx-border-color: #FFFFFF; -fx-border-width: 3; -fx-border-radius: 5; -fx-background-radius: 10;";
-        btnDashboard.setStyle(style);
-        btnProgram.setStyle(style);
-        btnStudent.setStyle(style);
+    /** Overloaded method for JFXButton */
+    private void addZoomEffect(JFXButton button) {
+        button.setOnMouseEntered(event -> {
+            button.setScaleX(1.1); // Increase width on hover
+            button.setScaleY(1.1); // Increase height on hover
+        });
 
-        btnSetting.setStyle(style);
-        btnInstructor.setStyle(style);
-        btnPayment.setStyle(style);
-        btnLessons.setStyle(style);
+        button.setOnMouseExited(event -> {
+            button.setScaleX(1.0); // Reset width
+            button.setScaleY(1.0); // Reset height
+        });
     }
-
-
 }

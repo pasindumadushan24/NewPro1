@@ -1,7 +1,9 @@
 package lk.ijse;
 
-public class LauncherWrapper {
+public class LuncherWrapper {
     public static void main(String[] args) {
         Launcher.main(args);
     }
-}
+    }
+
+

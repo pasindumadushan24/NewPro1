@@ -13,11 +13,11 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 import lk.ijse.bo.BOFactory;
 import lk.ijse.bo.custom.DashboardBO;
+import lk.ijse.db.FactoryConfiguration;
 import lk.ijse.dto.StudentDTO;
 import lk.ijse.tdm.StudyAllStudentTm;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import lk.ijse.db.FactoryConfiguration;
 
 import java.time.LocalDate;
 import java.time.format.TextStyle;

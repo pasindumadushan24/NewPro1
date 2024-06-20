@@ -2,6 +2,7 @@ package lk.ijse.dao.custom;
 
 import lk.ijse.dao.SuperDAO;
 import lk.ijse.entity.Lesson;
+
 import java.util.List;
 
 public interface LessonDAO extends SuperDAO {

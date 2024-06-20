@@ -3,7 +3,6 @@ package lk.ijse.controller;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.CheckBox;
@@ -17,7 +16,6 @@ import lk.ijse.dto.UserDTO;
 import lk.ijse.exception.ExceptionHandler;
 import lk.ijse.exception.UserAlreadyExistsException;
 import lk.ijse.util.PasswordStorage;
-import lk.ijse.util.Regex;
 
 import java.io.IOException;
 

@@ -63,18 +63,18 @@ public class Dashboard2Controller {
 
     @FXML
     public void initialize() {
-        setCellValueFactory();
+//        setCellValueFactory();
         setTotals();
-        loadTableData();
+//        loadTableData();
         loadStudentChart();
         loadIncome();
     }
 
-    private void setCellValueFactory() {
-        colId.setCellValueFactory(new PropertyValueFactory<>("studentId"));
-        colName.setCellValueFactory(new PropertyValueFactory<>("name"));
-        colDate.setCellValueFactory(new PropertyValueFactory<>("registrationDate"));
-    }
+//    private void setCellValueFactory() {
+//        colId.setCellValueFactory(new PropertyValueFactory<>("studentId"));
+//        colName.setCellValueFactory(new PropertyValueFactory<>("name"));
+//        colDate.setCellValueFactory(new PropertyValueFactory<>("registrationDate"));
+//    }
 
     private void setTotals() {
         lblTotalPrograms.setText(String.valueOf(dashboardBO.getCulinaryProgramCount()));
@@ -95,7 +95,7 @@ public class Dashboard2Controller {
             ));
         }
         tblStudyAll.setItems(studentTms);
-        lblStudentCount.setText(String.valueOf(studentTms.size()));
+//        lblStudentCount.setText(String.valueOf(studentTms.size()));
     }
 
     private void loadStudentChart() {

@@ -15,6 +15,9 @@ public interface PaymentBO extends SuperBO {
     List<PaymentDTO> getAllPayments();
     String generatePaymentId();
 
+    double getTotalPaidAmount(String studentId, String programId);
+
+
     // Add for loading ComboBoxes
     List<StudentDTO> getAllStudents();
     List<courseDTO> getAllPrograms();
