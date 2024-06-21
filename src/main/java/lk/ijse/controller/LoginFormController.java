@@ -62,9 +62,9 @@ public class LoginFormController {
             String fxmlFile;
 
             if ("Admin".equalsIgnoreCase(role)) {
-                fxmlFile = "/mainForm.fxml";  // Admin → mainForm
+                fxmlFile = "/mainForm.fxml";
             } else if ("Admissions Coordinator".equalsIgnoreCase(role)) {
-                fxmlFile = "/mainForm2.fxml"; // Coordinator → mainForm2
+                fxmlFile = "/mainForm2.fxml";
             } else {
                 new Alert(Alert.AlertType.ERROR, "Unknown role: " + role).show();
                 return;
@@ -101,7 +101,7 @@ public class LoginFormController {
         inputPassword.requestFocus();
     }
 
-    // FIX: Add missing btnViewOnAction to prevent FXML error
+
     @FXML
     void btnViewOnAction(ActionEvent event) {
         System.out.println("View button clicked!");

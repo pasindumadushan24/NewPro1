@@ -48,14 +48,13 @@ public class MainFormController {
 
     public void initialize() {
         try {
-            // Default load dashboard
+
             changeForm.getChildren().setAll((Node) FXMLLoader.load(this.getClass().getResource("/loginForm2.fxml")));
 
-            // Add zoom effect to all buttons (JFXButton and Button)
             addZoomEffect(btnDashboard);
             addZoomEffect(btnProgram);
             addZoomEffect(btnStudent);
-//            addZoomEffect(btnView);
+
             addZoomEffect(btnSetting);
             addZoomEffect(btnInstructor);
             addZoomEffect(btnPayment);
@@ -119,7 +118,7 @@ public class MainFormController {
         }
     }
 
-    /** Utility method to load forms & highlight active button */
+
     private void loadForm(String fxmlPath, JFXButton activeButton) {
         try {
             changeForm.getChildren().setAll((Node) FXMLLoader.load(getClass().getResource(fxmlPath)));
@@ -128,29 +127,29 @@ public class MainFormController {
         }
     }
 
-    /** Utility method to add zoom effect to buttons */
+
     private void addZoomEffect(Button button) {
         button.setOnMouseEntered(event -> {
-            button.setScaleX(1.1); // Increase width on hover
-            button.setScaleY(1.1); // Increase height on hover
+            button.setScaleX(1.1);
+            button.setScaleY(1.1);
         });
 
         button.setOnMouseExited(event -> {
-            button.setScaleX(1.0); // Reset width
-            button.setScaleY(1.0); // Reset height
+            button.setScaleX(1.0);
+            button.setScaleY(1.0);
         });
     }
 
-    /** Overloaded method for JFXButton */
+
     private void addZoomEffect(JFXButton button) {
         button.setOnMouseEntered(event -> {
-            button.setScaleX(1.1); // Increase width on hover
-            button.setScaleY(1.1); // Increase height on hover
+            button.setScaleX(1.1);
+            button.setScaleY(1.1);
         });
 
         button.setOnMouseExited(event -> {
-            button.setScaleX(1.0); // Reset width
-            button.setScaleY(1.0); // Reset height
+            button.setScaleX(1.0);
+            button.setScaleY(1.0);
         });
     }
 }

@@ -70,11 +70,7 @@ public class Dashboard2Controller {
         loadIncome();
     }
 
-//    private void setCellValueFactory() {
-//        colId.setCellValueFactory(new PropertyValueFactory<>("studentId"));
-//        colName.setCellValueFactory(new PropertyValueFactory<>("name"));
-//        colDate.setCellValueFactory(new PropertyValueFactory<>("registrationDate"));
-//    }
+
 
     private void setTotals() {
         lblTotalPrograms.setText(String.valueOf(dashboardBO.getCulinaryProgramCount()));

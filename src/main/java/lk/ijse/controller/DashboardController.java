@@ -138,7 +138,7 @@ public class DashboardController {
         Session session = FactoryConfiguration.getInstance().getSession();
         Transaction transaction = session.beginTransaction();
 
-        lblIncom.setOpacity(1);   // fully visible
+        lblIncom.setOpacity(1);
 
 
         try {

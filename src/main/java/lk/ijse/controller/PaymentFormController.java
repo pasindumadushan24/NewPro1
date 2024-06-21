@@ -31,7 +31,7 @@ public class PaymentFormController {
 
         txtPaymentId.setText(paymentBO.generatePaymentId());
 
-        // Load status options
+        // Load status
         ObservableList<String> statusList = FXCollections.observableArrayList("COMPLETED", "PENDING", "ADVANCED");
         cmbStatus.setItems(statusList);
 

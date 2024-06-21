@@ -37,12 +37,12 @@ public class InstructorFormController {
 
     @FXML
     public void initialize() {
-        // TableColumn binding
+
         colId.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getInstructorId()));
         colName.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getName()));
         colSpecialization.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue().getSpecialization()));
 
-        // Load all instructors
+
         loadAllInstructors();
 
         // Auto-generate next ID
@@ -122,7 +122,7 @@ public class InstructorFormController {
 
     @FXML
     public void txtSearchKeyReleased(KeyEvent keyEvent) {
-        String searchText = txtSearch.getText().toLowerCase(); // search text
+        String searchText = txtSearch.getText().toLowerCase(); // search
 
 
         ObservableList<InstructorDTO> allInstructors = FXCollections.observableArrayList(instructorBO.getAllInstructors());

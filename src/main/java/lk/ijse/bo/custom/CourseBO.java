@@ -11,5 +11,5 @@ public interface CourseBO extends SuperBO {
     void updateCulinaryProgram(courseDTO culinaryProgramDTO);
     List<courseDTO> getAllCulinaryProgram();
     courseDTO getCulinaryProgram(String programId);
-    String generateProgramId(); // new
+    String generateProgramId();
 }

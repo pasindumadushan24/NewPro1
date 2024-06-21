@@ -56,7 +56,7 @@ public class PaymentTableFormController {
 
     @FXML
     public void initialize() {
-        // Setup Table columns
+
         colPaymentId.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getPaymentId()));
         colStudent.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getStudentId()));
         colProgram.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getProgramId()));
@@ -64,7 +64,7 @@ public class PaymentTableFormController {
         colDate.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getDate()));
         colStatus.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getStatus()));
 
-        // Make Status column editable
+
         colStatus.setCellFactory(TextFieldTableCell.forTableColumn());
         colStatus.setOnEditCommit(event -> {
             PaymentTM payment = event.getRowValue();
@@ -77,7 +77,7 @@ public class PaymentTableFormController {
             }
         });
 
-        // Load initial data from DB
+
         loadPayments();
     }
 
@@ -127,7 +127,7 @@ public class PaymentTableFormController {
         tblPayments.setItems(filteredList);
     }
 
-    // 🆕 Payment Button Click Event → Opens PaymentForm.fxml
+
     @FXML
     public void btnPaymentOnAction(ActionEvent actionEvent) {
         try {
@@ -137,10 +137,10 @@ public class PaymentTableFormController {
             Stage stage = new Stage();
             stage.setTitle("Payment Form");
             stage.setScene(new Scene(root));
-            stage.initModality(Modality.APPLICATION_MODAL); // disable background
-            stage.showAndWait(); // waits until window closes
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.showAndWait();
 
-            // Reload table after closing payment form (if new payment was added)
+
             loadPayments();
 
         } catch (IOException e) {

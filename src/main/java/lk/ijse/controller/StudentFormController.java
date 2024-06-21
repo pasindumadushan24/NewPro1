@@ -215,9 +215,9 @@ public class StudentFormController {
 
     @FXML
     public void txtSearchKeyReleased(KeyEvent keyEvent) {
-        String searchText = txtSearch.getText().toLowerCase(); // search text
+        String searchText = txtSearch.getText().toLowerCase();
 
-        // Original list from DB
+
         List<StudentDTO> allStudent = studentBO.getAllStudent();
         ObservableList<StudentTm> filteredList = FXCollections.observableArrayList();
 
@@ -236,7 +236,7 @@ public class StudentFormController {
             }
         }
 
-        tblStudent.setItems(filteredList); // update TableView
+        tblStudent.setItems(filteredList);
     }
 
     private void generateStudentId() {

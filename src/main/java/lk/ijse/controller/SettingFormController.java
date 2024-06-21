@@ -119,9 +119,9 @@ public class SettingFormController {
             return;
         }
 
-        String hashedPassword = LoginFormController.userDTO.getPassword(); // default: old password
+        String hashedPassword = LoginFormController.userDTO.getPassword();
 
-        // If user wants to change password
+
         if (!newPassword.isEmpty() || !confirmPassword.isEmpty()) {
             if (currentPassword.isEmpty()) {
                 new Alert(Alert.AlertType.WARNING, "Enter your current password to change password!").show();
@@ -175,7 +175,7 @@ public class SettingFormController {
 
     @FXML
     void txtPasswordOnAction(ActionEvent event) {
-        // Show new password fields only if current password is correct
+
         if (PasswordStorage.checkPassword(txtPassword.getText().trim(), LoginFormController.userDTO.getPassword())) {
             txtNewPassword.setVisible(true);
             txtConfirmPassword.setVisible(true);

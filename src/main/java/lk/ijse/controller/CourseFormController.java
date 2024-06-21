@@ -150,7 +150,7 @@ public class CourseFormController {
     }
 
     public boolean isValied() {
-        // txtId skip (auto-generated)
+        // Id eka skip (auto-generated)
         if (!Regex.setTextColor(lk.ijse.util.TextField.NAME, txtName)) return false;
         if (!Regex.setTextColor(lk.ijse.util.TextField.MONTH, txtDuration)) return false;
         if (!Regex.setTextColor(lk.ijse.util.TextField.PRICE, txtFee)) return false;

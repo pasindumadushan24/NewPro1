@@ -28,17 +28,17 @@ public class PaymentBOImpl implements PaymentBO {
 
     @Override
     public boolean savePayment(PaymentDTO dto) {
-        // 1. Existing Payment එක DB එකේ තියනවද බලන්න
+        //  Exist karapu Payment එක DB එකේ තියනවද balanna danne
         Payment existingPayment = paymentDAO.findByStudentAndProgram(dto.getStudentId(), dto.getProgramId());
 
         if (existingPayment != null) {
-            // 2. Amount එක එකතු කරන්න
+            // Amount එක එකතු karanna
             existingPayment.setAmount(existingPayment.getAmount() + dto.getAmount());
             existingPayment.setStatus(dto.getStatus());
-            existingPayment.setPaymentDate(java.sql.Date.valueOf(dto.getPaymentDate())); // FIX: convert String to SQL Date
-            return paymentDAO.update(existingPayment);  // update instead of save
+            existingPayment.setPaymentDate(java.sql.Date.valueOf(dto.getPaymentDate()));
+            return paymentDAO.update(existingPayment);
         } else {
-            // 3. New Payment එකක් create කරන්න
+            // aluth Payment එකක් create කරන්න
             Payment payment = toEntity(dto);
             return paymentDAO.save(payment);
         }
@@ -115,7 +115,7 @@ public class PaymentBOImpl implements PaymentBO {
 
     @Override
     public boolean updateStatus(String paymentId, String newStatus) throws Exception {
-        Payment payment = paymentDAO.findById(paymentId); // find by ID
+        Payment payment = paymentDAO.findById(paymentId);
         if (payment != null) {
             payment.setStatus(newStatus);
             return paymentDAO.update(payment); // save updated status
